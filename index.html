@@ -12,173 +12,304 @@
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
+            background: url('ThemaBG.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: -apple-system, 'Segoe UI', sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
+            backdrop-filter: brightness(0.5);
+            padding: 20px;
         }
 
-        .container {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            width: 450px;
-            padding: 40px;
-            backdrop-filter: blur(10px);
-        }
-
-        .title {
+        .login-container {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 35px 30px;
+            width: 100%;
+            max-width: 380px;
             text-align: center;
-            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.18);
         }
 
-        .title h1 {
-            font-size: 2.5rem;
+        .rainbow-text {
+            font-size: 2rem;
             font-weight: 800;
-            background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
-            background-size: 400% 400%;
+            background: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            animation: rainbow 5s ease infinite;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: rainbow 2s linear infinite;
+            margin-bottom: 30px;
         }
 
         @keyframes rainbow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            to { filter: hue-rotate(360deg); }
         }
 
         .input-group {
             margin-bottom: 20px;
+            text-align: left;
         }
 
         .input-group label {
+            color: white;
+            font-size: 13px;
             display: block;
             margin-bottom: 8px;
-            font-weight: 600;
-            color: #333;
         }
 
         .input-group input {
             width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #ddd;
-            border-radius: 10px;
-            font-size: 16px;
-            transition: 0.3s;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 15px;
+            outline: none;
         }
 
         .input-group input:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+            background: rgba(255,255,255,0.2);
+            border-color: #1e88e5;
         }
 
-        button {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+        .btn-login {
+            width: auto;
+            padding: 8px 24px;
+            background: #1e88e5;
             border: none;
-            border-radius: 10px;
-            font-size: 16px;
+            border-radius: 24px;
+            font-size: 14px;
             font-weight: 600;
+            color: white;
             cursor: pointer;
+            margin-top: 10px;
             transition: 0.3s;
+            display: inline-block;
         }
 
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        .btn-login:hover {
+            background: #0d47a1;
+            transform: scale(1.02);
         }
 
-        .error {
-            background: #ffebee;
-            color: #c62828;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 20px;
+        .login-hint {
+            margin-top: 12px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .login-hint a {
+            color: #1e88e5;
+            text-decoration: none;
+        }
+
+        .toast-iphone {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(28,28,30,0.95);
+            backdrop-filter: blur(20px);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 1000;
+            text-align: center;
+            min-width: 280px;
+            border: 0.5px solid rgba(255,255,255,0.2);
+        }
+
+        .toast-iphone.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .maintenance-box {
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 28px;
+            padding: 45px 35px;
             text-align: center;
             display: none;
         }
 
-        .footer {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 12px;
-            color: #666;
+        .maintenance-icon {
+            font-size: 60px;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .maintenance-box h1 {
+            color: #ff9800;
+            margin-bottom: 15px;
+        }
+
+        .maintenance-box p {
+            color: white;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="title">
-            <h1>WebzEmpire</h1>
-        </div>
-        
-        <div class="error" id="errorMsg"></div>
-        
-        <form id="loginForm">
-            <div class="input-group">
-                <label>Username</label>
-                <input type="text" id="username" placeholder="Masukkan username key" required>
-            </div>
-            <div class="input-group">
-                <label>Password</label>
-                <input type="password" id="password" placeholder="Masukkan password key" required>
-            </div>
-            <button type="submit">Login</button>
-        </form>
-        <div class="footer">
-            <p>© 2026 WebzEmpire - All Rights Reserved</p>
-        </div>
+
+<div id="loginContainer" class="login-container">
+    <div class="rainbow-text">WebzEmpire</div>
+    <div class="input-group">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Masukkan username">
     </div>
+    <div class="input-group">
+        <label>Key</label>
+        <input type="password" id="key" placeholder="Masukkan key dari email">
+    </div>
+    <button class="btn-login" id="loginBtn">Login</button>
+    <div class="login-hint">
+        Belum punya akses? <a href="#" id="getAksesLink">Klik disini</a>
+    </div>
+</div>
 
-    <script>
-        // GANTI INI PAKE URL BACKEND LU KONTOL!
-        const API_URL = 'https://server-lu.railway.app'; 
+<div id="maintenanceBox" class="maintenance-box">
+    <div class="maintenance-icon">⚙️🔧</div>
+    <h1>Maintenance</h1>
+    <p>Soon, Sedang Masa Maintenance</p>
+    <small style="color:rgba(255,255,255,0.5)">Akan kembali segera</small>
+</div>
 
-        document.getElementById('loginForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
-            const errorDiv = document.getElementById('errorMsg');
-            
-            try {
-                const response = await fetch(`${API_URL}/api/login`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ username, password })
-                });
-                
-                const data = await response.json();
-                
-                if (data.success) {
-                    alert('✅ Login berhasil! Selamat datang di WebzEmpire');
-                    // Redirect ke dashboard atau halaman sukses
-                    window.location.href = `${API_URL}/dashboard?user=${username}`;
-                } else {
-                    errorDiv.style.display = 'block';
-                    errorDiv.textContent = data.message;
-                    setTimeout(() => {
-                        errorDiv.style.display = 'none';
-                    }, 3000);
+<div id="toastMsg" class="toast-iphone"></div>
+
+<script>
+    // ========== DATABASE KEY SIMPAN DI LOCALSTORAGE ==========
+    let validKeys = {};
+
+    function loadKeys() {
+        const saved = localStorage.getItem('webz_keys');
+        if (saved) {
+            validKeys = JSON.parse(saved);
+        } else {
+            // Default key contoh
+            validKeys = {
+                "admin,admin123": {
+                    nama: "admin",
+                    key: "admin123",
+                    expiredMs: Date.now() + (30 * 24 * 60 * 60 * 1000)
                 }
-            } catch (error) {
-                errorDiv.style.display = 'block';
-                errorDiv.textContent = 'Gagal konek ke server, coba lagi nanti.';
-                setTimeout(() => {
-                    errorDiv.style.display = 'none';
-                }, 3000);
+            };
+            saveKeys();
+        }
+    }
+
+    function saveKeys() {
+        localStorage.setItem('webz_keys', JSON.stringify(validKeys));
+    }
+
+    // Fungsi untuk menambah key (dipanggil dari console)
+    window.tambahKey = function(nama, key, expiredDays = 30) {
+        const keyId = `${nama.toLowerCase()},${key}`;
+        validKeys[keyId] = {
+            nama: nama,
+            key: key,
+            expiredMs: Date.now() + (expiredDays * 24 * 60 * 60 * 1000)
+        };
+        saveKeys();
+        console.log(`✅ Key untuk ${nama} berhasil ditambahkan!`);
+        return true;
+    };
+
+    // Cek expired
+    function isExpired(expiredMs) {
+        return Date.now() > expiredMs;
+    }
+
+    // Validasi login
+    function validateLogin(username, key) {
+        const keyId = `${username.toLowerCase()},${key}`;
+        const user = validKeys[keyId];
+        
+        if (!user) return { success: false, reason: 'not_found' };
+        if (isExpired(user.expiredMs)) return { success: false, reason: 'expired' };
+        
+        return { success: true, username: user.nama };
+    }
+
+    // Toast notification
+    let toastTimeout = null;
+    let cooldown = false;
+
+    function showToast(message, isError = true) {
+        if (cooldown && isError) return;
+        
+        const toast = document.getElementById('toastMsg');
+        toast.textContent = message;
+        toast.style.background = isError ? "rgba(255,59,48,0.95)" : "rgba(52,199,89,0.95)";
+        toast.classList.add('show');
+        
+        if (isError) cooldown = true;
+        
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove('show');
+            if (isError) {
+                setTimeout(() => { cooldown = false; }, 500);
             }
-        });
-    </script>
+        }, 10000);
+    }
+
+    // Login handler
+    function handleLogin() {
+        const username = document.getElementById('username').value.trim();
+        const key = document.getElementById('key').value.trim();
+        
+        if (!username || !key) {
+            showToast('❌ Isi username & key!');
+            return;
+        }
+        
+        if (cooldown) {
+            showToast('⏳ Tunggu 10 detik!');
+            return;
+        }
+        
+        const result = validateLogin(username, key);
+        
+        if (result.success) {
+            showToast(`✅ Berhasil Login. Welcome ${result.username}`, false);
+            setTimeout(() => {
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('maintenanceBox').style.display = 'block';
+            }, 500);
+        } else {
+            showToast('❌ Gagal! Key tidak valid atau expired. Beli key via @EMPIRE_BOT');
+        }
+    }
+
+    // Event listeners
+    document.getElementById('loginBtn').addEventListener('click', handleLogin);
+    document.getElementById('username').addEventListener('keypress', (e) => { if(e.key === 'Enter') handleLogin(); });
+    document.getElementById('key').addEventListener('keypress', (e) => { if(e.key === 'Enter') handleLogin(); });
+    document.getElementById('getAksesLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        window.open('https://t.me/YOUR_BOT_USERNAME', '_blank');
+    });
+
+    // Load keys
+    loadKeys();
+    console.log('✅ WebzEmpire Ready!');
+    console.log('💡 Cara nambah key manual: window.tambahKey("nama","key",30)');
+</script>
+
 </body>
 </html>
