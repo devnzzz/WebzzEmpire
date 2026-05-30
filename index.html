@@ -5,12 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WebzEmpire - Login</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             min-height: 100vh;
             background: url('ThemaBG.jpg') no-repeat center center fixed;
@@ -22,7 +17,6 @@
             backdrop-filter: brightness(0.5);
             padding: 20px;
         }
-
         .login-container {
             background: rgba(0, 0, 0, 0.75);
             backdrop-filter: blur(12px);
@@ -33,7 +27,6 @@
             text-align: center;
             border: 1px solid rgba(255,255,255,0.18);
         }
-
         .rainbow-text {
             font-size: 2rem;
             font-weight: 800;
@@ -44,124 +37,43 @@
             animation: rainbow 2s linear infinite;
             margin-bottom: 30px;
         }
-
-        @keyframes rainbow {
-            to { filter: hue-rotate(360deg); }
-        }
-
-        .input-group {
-            margin-bottom: 20px;
-            text-align: left;
-        }
-
-        .input-group label {
-            color: white;
-            font-size: 13px;
-            display: block;
-            margin-bottom: 8px;
-        }
-
+        @keyframes rainbow { to { filter: hue-rotate(360deg); } }
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-group label { color: white; font-size: 13px; display: block; margin-bottom: 8px; }
         .input-group input {
-            width: 100%;
-            padding: 14px;
-            border-radius: 14px;
+            width: 100%; padding: 14px; border-radius: 14px;
             border: 1px solid rgba(255,255,255,0.2);
-            background: rgba(255,255,255,0.1);
-            color: white;
-            font-size: 15px;
+            background: rgba(255,255,255,0.1); color: white; font-size: 15px;
             outline: none;
         }
-
-        .input-group input:focus {
-            background: rgba(255,255,255,0.2);
-            border-color: #1e88e5;
-        }
-
         .btn-login {
-            width: auto;
-            padding: 8px 24px;
-            background: #1e88e5;
-            border: none;
-            border-radius: 24px;
-            font-size: 14px;
-            font-weight: 600;
-            color: white;
-            cursor: pointer;
-            margin-top: 10px;
-            transition: 0.3s;
-            display: inline-block;
+            width: auto; padding: 8px 24px; background: #1e88e5;
+            border: none; border-radius: 24px; font-size: 14px;
+            font-weight: 600; color: white; cursor: pointer;
+            margin-top: 10px; display: inline-block;
         }
-
-        .btn-login:hover {
-            background: #0d47a1;
-            transform: scale(1.02);
-        }
-
-        .login-hint {
-            margin-top: 12px;
-            font-size: 11px;
-            color: rgba(255,255,255,0.5);
-        }
-
-        .login-hint a {
-            color: #1e88e5;
-            text-decoration: none;
-        }
-
+        .btn-login:hover { background: #0d47a1; transform: scale(1.02); }
+        .login-hint { margin-top: 12px; font-size: 11px; color: rgba(255,255,255,0.5); }
+        .login-hint a { color: #1e88e5; text-decoration: none; }
         .toast-iphone {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
+            position: fixed; bottom: 30px; left: 50%;
             transform: translateX(-50%) translateY(20px);
-            background: rgba(28,28,30,0.95);
-            backdrop-filter: blur(20px);
-            color: white;
-            padding: 14px 24px;
-            border-radius: 50px;
-            font-size: 15px;
-            font-weight: 500;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            z-index: 1000;
-            text-align: center;
-            min-width: 280px;
-            border: 0.5px solid rgba(255,255,255,0.2);
+            background: rgba(28,28,30,0.95); backdrop-filter: blur(20px);
+            color: white; padding: 14px 24px; border-radius: 50px;
+            font-size: 15px; opacity: 0; visibility: hidden;
+            transition: all 0.3s; z-index: 1000;
+            white-space: nowrap;
         }
-
-        .toast-iphone.show {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-50%) translateY(0);
-        }
-
+        .toast-iphone.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
         .maintenance-box {
-            background: rgba(0,0,0,0.85);
-            backdrop-filter: blur(15px);
-            border-radius: 28px;
-            padding: 45px 35px;
-            text-align: center;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(15px);
+            border-radius: 28px; padding: 45px 35px; text-align: center;
             display: none;
         }
-
-        .maintenance-icon {
-            font-size: 60px;
-            animation: spin 2s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .maintenance-box h1 {
-            color: #ff9800;
-            margin-bottom: 15px;
-        }
-
-        .maintenance-box p {
-            color: white;
-        }
+        .maintenance-icon { font-size: 60px; animation: spin 2s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .maintenance-box h1 { color: #ff9800; margin-bottom: 15px; }
+        .maintenance-box p { color: white; }
     </style>
 </head>
 <body>
@@ -186,13 +98,12 @@
     <div class="maintenance-icon">⚙️🔧</div>
     <h1>Maintenance</h1>
     <p>Soon, Sedang Masa Maintenance</p>
-    <small style="color:rgba(255,255,255,0.5)">Akan kembali segera</small>
 </div>
 
 <div id="toastMsg" class="toast-iphone"></div>
 
 <script>
-    // ========== DATABASE KEY SIMPAN DI LOCALSTORAGE ==========
+    // DATABASE KEY
     let validKeys = {};
 
     function loadKeys() {
@@ -210,13 +121,14 @@
             };
             saveKeys();
         }
+        console.log('📦 Keys loaded:', Object.keys(validKeys).length);
     }
 
     function saveKeys() {
         localStorage.setItem('webz_keys', JSON.stringify(validKeys));
     }
 
-    // Fungsi untuk menambah key (dipanggil dari console)
+    // Tambah key (dipanggil dari console)
     window.tambahKey = function(nama, key, expiredDays = 30) {
         const keyId = `${nama.toLowerCase()},${key}`;
         validKeys[keyId] = {
@@ -225,51 +137,50 @@
             expiredMs: Date.now() + (expiredDays * 24 * 60 * 60 * 1000)
         };
         saveKeys();
-        console.log(`✅ Key untuk ${nama} berhasil ditambahkan!`);
+        console.log(`✅ Key ditambahkan: ${nama} / ${key}`);
+        alert(`✅ Key ${nama} / ${key} berhasil ditambahkan!`);
         return true;
     };
 
-    // Cek expired
+    // Lihat semua key
+    window.lihatKey = function() {
+        console.log('=== DAFTAR KEY ===');
+        for (let id in validKeys) {
+            console.log(`${validKeys[id].nama} | ${validKeys[id].key}`);
+        }
+        return validKeys;
+    };
+
     function isExpired(expiredMs) {
         return Date.now() > expiredMs;
     }
 
-    // Validasi login
     function validateLogin(username, key) {
         const keyId = `${username.toLowerCase()},${key}`;
         const user = validKeys[keyId];
-        
-        if (!user) return { success: false, reason: 'not_found' };
-        if (isExpired(user.expiredMs)) return { success: false, reason: 'expired' };
-        
+        if (!user) return { success: false, message: 'Key tidak ditemukan' };
+        if (isExpired(user.expiredMs)) return { success: false, message: 'Key sudah expired' };
         return { success: true, username: user.nama };
     }
 
-    // Toast notification
     let toastTimeout = null;
     let cooldown = false;
 
-    function showToast(message, isError = true) {
+    function showToast(msg, isError = true) {
         if (cooldown && isError) return;
-        
         const toast = document.getElementById('toastMsg');
-        toast.textContent = message;
+        toast.textContent = msg;
         toast.style.background = isError ? "rgba(255,59,48,0.95)" : "rgba(52,199,89,0.95)";
         toast.classList.add('show');
-        
         if (isError) cooldown = true;
-        
         if (toastTimeout) clearTimeout(toastTimeout);
         toastTimeout = setTimeout(() => {
             toast.classList.remove('show');
-            if (isError) {
-                setTimeout(() => { cooldown = false; }, 500);
-            }
+            if (isError) setTimeout(() => { cooldown = false; }, 500);
         }, 10000);
     }
 
-    // Login handler
-    function handleLogin() {
+    async function handleLogin() {
         const username = document.getElementById('username').value.trim();
         const key = document.getElementById('key').value.trim();
         
@@ -277,7 +188,6 @@
             showToast('❌ Isi username & key!');
             return;
         }
-        
         if (cooldown) {
             showToast('⏳ Tunggu 10 detik!');
             return;
@@ -292,11 +202,10 @@
                 document.getElementById('maintenanceBox').style.display = 'block';
             }, 500);
         } else {
-            showToast('❌ Gagal! Key tidak valid atau expired. Beli key via @EMPIRE_BOT');
+            showToast(`❌ Gagal! ${result.message}. Beli key via @EMPIRE_BOT`);
         }
     }
 
-    // Event listeners
     document.getElementById('loginBtn').addEventListener('click', handleLogin);
     document.getElementById('username').addEventListener('keypress', (e) => { if(e.key === 'Enter') handleLogin(); });
     document.getElementById('key').addEventListener('keypress', (e) => { if(e.key === 'Enter') handleLogin(); });
@@ -305,11 +214,10 @@
         window.open('https://t.me/YOUR_BOT_USERNAME', '_blank');
     });
 
-    // Load keys
     loadKeys();
     console.log('✅ WebzEmpire Ready!');
-    console.log('💡 Cara nambah key manual: window.tambahKey("nama","key",30)');
+    console.log('💡 Tambah key: window.tambahKey("nama","key",30)');
+    console.log('💡 Lihat key: window.lihatKey()');
 </script>
-
 </body>
 </html>
